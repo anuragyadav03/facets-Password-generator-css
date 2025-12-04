@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facets Password Generated</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+        body {
+            background-color: #0d1117;
+            font-family: 'Space Mono', monospace;
+            color: #d1d5db;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .cyber-card {
+            background-color: #161b22;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+            animation: pulse-glow 4s infinite alternate;
+        }
+
+        .cyber-input, .cyber-output {
+            background-color: #010409;
+            border: 1px solid #1e3a8a;
+            color: #10b981;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 5px rgba(16, 185, 129, 0.3);
+        }
+
+        .cyber-input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+        }
+
+        .cyber-label {
+            color: #8b5cf6;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+        }
+
+        .cyber-checkbox {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 1px solid #8b5cf6;
+            background-color: transparent;
+            border-radius: 3px;
+            margin-right: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cyber-checkbox:checked {
+            background-color: #8b5cf6;
+            box-shadow: 0 0 8px #8b5cf6;
+            border-color: #c4b5fd;
+        }
+        
+        .cyber-button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.7);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-button:hover {
+            background-color: #2563eb;
+            box-shadow: 0 0 25px rgba(59, 130, 246, 1);
+            transform: translateY(-2px);
+        }
+
+        .cyber-button:active {
+            transform: translateY(0);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+        .blinking-cursor {
+            border-right: 2px solid #10b981;
+            animation: blink 1s step-end infinite;
+            display: inline-block;
+            min-width: 1ch;
+        }
+        
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.5); }
+            100% { box-shadow: 0 0 25px rgba(56, 189, 248, 0.8); }
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 5px #38bdf8, 0 0 10px #38bdf8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cyber-card p-8 rounded-lg w-full max-w-md mx-auto shadow-2xl">
+
+        <h2 class="text-3xl font-bold mb-6 text-cyan-400 text-glow text-center">Facets.Cloud</h2>
+
+        <div class="mb-4">
+            <label class="block mb-2 cyber-label" for="lengthInput">Password Length (8-128):</label>
+            <input type="number" id="lengthInput" value="12" min="8" max="128" class="cyber-input p-3 w-full rounded-md font-mono text-lg transition duration-300">
+        </div>
+
+        <div class="mb-6 space-y-2">
+            <label class="cyber-label">
+                <input type="checkbox" id="alphaCheck" checked class="cyber-checkbox">
+                <span class="text-sm">0xALPHA [A-z] - Standard Matrix</span>
+            </label>
+            <label class="cyber-label">
+                <input type="checkbox" id="numberCheck" class="cyber-checkbox">
+                <span class="text-sm">0xNUMERIC [0-9] - Integration Keys</span>
+            </label>
+            <label class="cyber-label">
+                <input type="checkbox" id="symbolCheck" class="cyber-checkbox">
+                <span class="text-sm">0xSPECIAL [!@#$] - System Punctuation</span>
+            </label>
+        </div>
+
+        <button onclick="generatePass()" class="cyber-button w-full py-3 rounded-md font-bold text-lg mb-6 tracking-widest">
+            GENERATE PASSKEY
+        </button>
+
+        <div class="mt-4 p-4 cyber-output rounded-md">
+            <h3 class="text-sm text-cyan-400 mb-2">AUTH_OUTPUT_WINDOW:</h3>
+            <div id="outputContainer" class="text-xl font-mono break-all min-h-[1.5em] relative">
+                <span id="output" class="transition-opacity duration-500">Awaiting Input...</span>
+                <span class="blinking-cursor text-2xl">_</span>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+function generatePass() {
+
+    const outputElement = document.getElementById("output");
+    const lengthInput = document.getElementById("lengthInput");
+    
+    let length = parseInt(lengthInput.value);
+
+    if (isNaN(length) || length < 8 || length > 128) {
+        outputElement.innerText = "Error: Length must be 8-128.";
+        return;
+    }
+
+    let useAlpha = document.getElementById("alphaCheck").checked;
+    let useNum = document.getElementById("numberCheck").checked;
+    let useSym = document.getElementById("symbolCheck").checked;
+
+    let alphabets = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    let numbers = "0123456789";
+    let symbols = "!@#$%^&*()_+{}[]<>?/";
+
+    let finalChars = "";
+    let forcedChars = [];
+
+    if (useAlpha) {
+        finalChars += alphabets;
+        let r = Math.floor(Math.random() * alphabets.length);
+        forcedChars.push(alphabets[r]);
+    }
+
+    if (useNum) {
+        finalChars += numbers;
+        let r = Math.floor(Math.random() * numbers.length);
+        forcedChars.push(numbers[r]);
+    }
+
+    if (useSym) {
+        finalChars += symbols;
+        let r = Math.floor(Math.random() * symbols.length);
+        forcedChars.push(symbols[r]);
+    }
+
+    if (finalChars.length === 0) {
+        outputElement.innerText = "Error: Select at least one option.";
+        return;
+    }
+    
+    if (length < forcedChars.length) {
+        outputElement.innerText = "Error: Length too short for selected constraints.";
+        return;
+    }
+
+
+    let remaining = length - forcedChars.length;
+    let password = forcedChars;
+
+    for (let i = 0; i < remaining; i++) {
+        let randomIndex = Math.floor(Math.random() * finalChars.length);
+        password.push(finalChars[randomIndex]);
+    }
+
+    password = password.sort(() => Math.random() - 0.5);
+
+    outputElement.innerText = password.join("");
+}
+</script>
+
+</body>
+</html>
